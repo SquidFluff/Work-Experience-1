@@ -1,5 +1,21 @@
 /* Calico Media marketing site */
 
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/Inter-Regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/Inter-Bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   --ink: #1f1a17;
   --ink-soft: #5b524c;
@@ -415,7 +431,7 @@ img {
 
 .playbook-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 28px;
 }
 
@@ -791,16 +807,6 @@ img {
   .hero-text {
     width: 100%;
   }
-
-  .playbook-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .playbook-grid .card:last-child {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: calc((100% - 28px) / 2);
-  }
 }
 
 @media (max-width: 768px) {
@@ -840,17 +846,6 @@ img {
   }
 }
 
-@media (max-width: 600px) {
-  .playbook-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .playbook-grid .card:last-child {
-    grid-column: auto;
-    width: 100%;
-  }
-}
-
 @media (max-width: 480px) {
   h1 {
     font-size: 34px;
@@ -858,6 +853,10 @@ img {
 
   .card-grid {
     grid-template-columns: 1fr;
+  }
+
+  .playbook-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .cta-body {
