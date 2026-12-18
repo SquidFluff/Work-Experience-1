@@ -30,6 +30,8 @@ The contact form posts to `POST /contact`. The server checks the fields and hand
 
 In production `sendToSupport()` emails support@calicomedia.co. Locally it appends one JSON line per submission to `data/submissions.jsonl` and logs it to the console instead, so you can see exactly what support would receive:
 
+The contact form's signed timing token uses a random in-memory key by default. Set `CONTACT_FORM_TIMING_SECRET` to the same persistent, randomly generated secret on every server instance to keep open forms valid across restarts and multi-instance deployments.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
